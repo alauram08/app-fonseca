@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Fonseca</title>
+
+<style>
+body{font-family:Arial;text-align:center;background:#f2f2f2;}
+.pantalla{display:none;}
+.activa{display:block;}
+button{padding:10px;margin:5px;font-size:16px;}
+input{padding:10px;margin:10px;}
+.caja{background:white;padding:15px;margin:10px;border-radius:10px;}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="pantalla activa">
+<h2>Crear Cuenta</h2>
+<input id="nombre" placeholder="Nombre">
+<br>
+<button onclick="entrar()">Entrar</button>
+</div>
+
+<!-- INICIO -->
+<div id="inicio" class="pantalla">
+<h2>Bienvenido</h2>
+<button onclick="ir('menu')">Jugar</button>
+</div>
+
+<!-- MENU -->
+<div id="menu" class="pantalla">
+<h2>Menú</h2>
+<button onclick="ir('bio')">Biografía</button>
+<button onclick="ir('niveles')">Preguntas</button>
+<button onclick="ir('sendero1')">Sendero</button>
+<button onclick="ir('rompecabezas')">Rompecabezas</button>
+</div>
+
+<!-- BIO -->
+<div id="bio" class="pantalla">
+<div class="caja">
+<p>
+Carlos Fonseca fue un líder revolucionario y fundador del Frente Sandinista. 
+Luchó por la justicia social en Nicaragua.
+</p>
+</div>
+<button onclick="ir('menu')">Volver</button>
+</div>
+
+<!-- NIVELES -->
+<div id="niveles" class="pantalla">
+<h3>Selecciona nivel</h3>
+<button onclick="nivel('facil')">Fácil</button>
+<button onclick="nivel('medio')">Medio</button>
+<button onclick="nivel('dificil')">Difícil</button>
+<button onclick="ir('menu')">Volver</button>
+</div>
+
+<!-- PREGUNTAS -->
+<div id="preguntas" class="pantalla">
+<h3 id="nivelTitulo"></h3>
+<p id="pregunta"></p>
+<div id="respuestas"></div>
+<button onclick="ir('menu')">Salir</button>
+</div>
+
+<!-- SENDERO -->
+<div id="sendero1" class="pantalla">
+<h3>Aventura</h3>
+<p>Estás en la montaña, ¿qué haces?</p>
+<button onclick="ir('sendero2')">Avanzar</button>
+<button onclick="ir('menu')">Regresar</button>
+</div>
+
+<div id="sendero2" class="pantalla">
+<p>Encuentras un grupo aliado</p>
+<button onclick="ir('sendero3')">Unirte</button>
+<button onclick="ir('menu')">Huir</button>
+</div>
+
+<div id="sendero3" class="pantalla">
+<p>Logras avanzar en la lucha ✊</p>
+<button onclick="ir('menu')">Finalizar</button>
+</div>
+
+<!-- ROMPECABEZAS -->
+<div id="rompecabezas" class="pantalla">
+<h3>Ordena la frase</h3>
+<p id="frase"></p>
+<button onclick="respuestaR(false)">Fonseca Carlos líder</button>
+<button onclick="respuestaR(true)">Carlos Fonseca líder</button>
+<button onclick="ir('menu')">Volver</button>
+</div>
+
+<script>
+
+function ir(p){
+document.querySelectorAll('.pantalla').forEach(x=>x.classList.remove('activa'));
+document.getElementById(p).classList.add('activa');
+}
+
+function entrar(){
+let n=document.getElementById('nombre').value;
+if(n==""){alert("Escribe tu nombre");}
+else{ir('inicio');}
+}
+
+let preguntasData={
+facil:[
+["¿Quién fue Carlos Fonseca?",["Líder","Doctor"],0],
+["¿De qué país era?",["Nicaragua","México"],0],
+["¿Qué fundó?",["FSLN","ONU"],0],
+["¿Era maestro?",["Sí","No"],0],
+["¿Luchó por justicia?",["Sí","No"],0]
+],
+medio:[
+["¿En qué año murió?",["1976","1985"],0],
+["¿Dónde luchó?",["Montañas","Mar"],0],
+["¿Fue revolucionario?",["Sí","No"],0],
+["¿Defendía justicia?",["Sí","No"],0],
+["¿Es héroe?",["Sí","No"],0]
+],
+dificil:[
+["¿Qué movimiento fundó?",["FSLN","PLC"],0],
+["¿Lugar de lucha?",["Norte","Sur"],0],
+["¿Tipo de lucha?",["Social","Deporte"],0],
+["¿Fue líder?",["Sí","No"],0],
+["¿Influencia actual?",["Alta","Baja"],0]
+]
+};
+
+let nivelActual;
+let indice=0;
+
+function nivel(n){
+nivelActual=n;
+indice=0;
+ir('preguntas');
+mostrar();
+}
+
+function mostrar(){
+let p=preguntasData[nivelActual][indice];
+document.getElementById('nivelTitulo').innerText="Nivel "+nivelActual;
+document.getElementById('pregunta').innerText=p[0];
+
+let html="";
+p[1].forEach((r,i)=>{
+html+=<button onclick="responder(${i})">${r}</button>;
+});
+document.getElementById('respuestas').innerHTML=html;
+}
+
+function responder(i){
+let correcta=preguntasData[nivelActual][indice][2];
+if(i==correcta){alert("Correcto");}else{alert("Incorrecto");}
+
+indice++;
+if(indice<preguntasData[nivelActual].length){
+mostrar();
+}else{
+alert("Terminaste el nivel");
+ir('menu');
+}
+}
+
+function respuestaR(ok){
+if(ok){alert("Correcto");}
+else{alert("Incorrecto");}
+}
+
+</script>
+
+</body>
+</html>
