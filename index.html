@@ -172,7 +172,14 @@ if(ok){alert("Correcto");}
 else{alert("Incorrecto");}
 }
 
-</script>
+</script>function entrar() {
+  let nombre = document.getElementById('nombre').value;
+  if (nombre.trim() === "") {
+    alert("Escribe tu nombre");
+  } else {
+    ir('inicio');  // Cambia a la pantalla de inicio si se ingresó el nombre
+  }
+}
 
 </body>
 </html>
